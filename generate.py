@@ -559,31 +559,59 @@ def art_england(x, y, w, h):
         line(cx, cy, cx + w * 0.16 * math.cos(rr), cy + h * 0.20 * math.sin(rr), (44, 44, 44), 1.2)
 
 
+
+def art_venezuela(x, y, w, h):
+    """A church facade and a crowd: the Coromoto Mass turning political."""
+    box(x, y, w, h, (232, 222, 204))
+    # basilica front with two towers
+    box(x + w * 0.16, y + h * 0.06, w * 0.68, h * 0.62, (246, 240, 228), (150, 138, 118), width=1.2)
+    for tx in (0.16, 0.72):
+        box(x + w * tx, y + h * 0.02, w * 0.12, h * 0.24, (240, 232, 216), (150, 138, 118), width=1)
+        poly([(x + w * tx, y + h * 0.02), (x + w * (tx + 0.06), y - h * 0.06),
+              (x + w * (tx + 0.12), y + h * 0.02)], (186, 92, 72))
+    # door and rose window
+    d.pieslice(SX(x + w * 0.42, y + h * 0.36, x + w * 0.58, y + h * 0.68), 180, 360, fill=(126, 84, 58))
+    box(x + w * 0.42, y + h * 0.52, w * 0.16, h * 0.16, (126, 84, 58))
+    ell(x + w * 0.46, y + h * 0.14, x + w * 0.54, y + h * 0.26, (176, 132, 84))
+    # crowd with placards
+    box(x, y + h * 0.68, w, h * 0.32, (176, 166, 150))
+    for i, fx in enumerate((0.10, 0.24, 0.38, 0.52, 0.66, 0.80)):
+        cx_ = x + w * fx
+        ell(cx_ - w * 0.020, y + h * 0.66, cx_ + w * 0.020, y + h * 0.74, (92, 74, 58))
+        box(cx_ - w * 0.026, y + h * 0.74, w * 0.052, h * 0.26,
+            (176, 44, 44) if i % 3 == 0 else (52, 74, 118))
+    for fx in (0.18, 0.46, 0.74):
+        line(x + w * fx, y + h * 0.66, x + w * fx, y + h * 0.46, (86, 72, 58), 1.4)
+        box(x + w * (fx - 0.05), y + h * 0.38, w * 0.10, h * 0.09, (250, 248, 243),
+            (86, 72, 58), width=1)
+
+
+
 ART = {"gambia": art_gambia, "hormuz": art_hormuz, "fort": art_fort,
        "tunnel": art_tunnel, "ukraine": art_ukraine, "mine": art_mine,
        "ai": art_ai, "houthi": art_houthi, "waltz": art_waltz, "bitcoin": art_bitcoin,
        "hezbollah": art_hezbollah, "spicejet": art_spicejet, "haiti": art_haiti,
-       "england": art_england}
+       "england": art_england, "venezuela": art_venezuela}
 
 # =========================================================== leads
 LEAD_Y = 228
-LEAD_H = 238
+LEAD_H = 228
 GAP = 16
 CW = (INNER - 2 * GAP) / 3
 
 leads = [
     ("1", "THE GAMBIA  \u00b7  ELECTION", "gambia",
      "Gambia counts marbles as Barrow seeks a third term",
-     "1.1 million voters dropped marbles into drums across 1,773 polling stations. "
-     "The incumbent faces six rivals; results were due on Sunday.", "IEC \u00b7 AFP"),
+     "1.1m voters dropped marbles into drums at 1,773 stations; results were "
+     "due on Sunday.", "IEC \u00b7 AFP"),
     ("2", "STRAIT OF HORMUZ  \u00b7  IRAN WAR", "hormuz",
      "US F-16 goes down in Hormuz; pilot pulled from the sea",
-     "US forces rescued the pilot after an ejection off Oman. Iran said US command "
-     "fired on its own jet.", "CENTCOM \u00b7 IRNA"),
+     "The pilot ejected off Oman and was rescued; Iran said US command fired on "
+     "its own jet.", "CENTCOM \u00b7 IRNA"),
     ("3", "FORT HOOD  \u00b7  UNITED STATES", "fort",
      "Firing squad executes Fort Hood shooter Nidal Hasan",
-     "Thirteen soldiers fired at the Texas base, the first US military execution "
-     "since 1961, 17 years after he killed 13 people there.", "US Army \u00b7 AP"),
+     "Thirteen soldiers fired at the Texas base: the first US military execution "
+     "since 1961.", "US Army \u00b7 AP"),
 ]
 
 for i, (num, kicker, art, head, body, src) in enumerate(leads):
@@ -598,61 +626,47 @@ for i, (num, kicker, art, head, body, src) in enumerate(leads):
     box(x + CW - cw_, LEAD_Y + 24 + 88 - 13, cw_, 12, (250, 248, 243))
     text(x + CW - cw_ + 4, LEAD_Y + 24 + 88 - 10.5, chip, F(SANS_B, 8), RED)
 
-    hy = LEAD_Y + 120
-    hy = para(x, hy, head, F(SERIF_B, 19), CW, 21, INK, 3)
-    para(x, hy + 4, body, F(SANS, 10.5), CW, 13, MUTED, 3)
-    text(x, LEAD_Y + LEAD_H - 8, fit(src, F(SANS_B, 8), CW * 0.6), F(SANS_B, 8), RED)
+    hy = LEAD_Y + 118
+    hy = para(x, hy, head, F(SERIF_B, 18), CW, 20, INK, 3)
+    para(x, hy + 2, body, F(SANS, 9.5), CW, 11.4, MUTED, 2)
+    text(x, LEAD_Y + LEAD_H - 9, fit(src, F(SANS_B, 7.5), CW * 0.6), F(SANS_B, 7.5), RED)
 
-# =========================================================== second reads
-SEC_Y = 486
-rule(M, SEC_Y - 10, 1024 - M, INK, 2)
-seconds = [
-    ("4", "CHINA", "Tunnel fire kills 26 in Fujian",
-     "58 vehicles trapped; most of the dead were on a bus.", "tunnel"),
-    ("5", "PAKISTAN", "Reko Diq siege leaves eight dead",
-     "The army said all the attackers at Barrick's camp were killed.", "mine"),
-    ("6", "UKRAINE", "Missiles strike Kyiv",
-     "Twelve killed; the Kaniv dam was hit.", "ukraine"),
-]
-SCW = (INNER - 2 * GAP) / 3
-for i, (num, kicker, head, body, art) in enumerate(seconds):
-    x = M + i * (SCW + GAP)
-    box(x, SEC_Y, 18, 18, NAVY)
-    text(x + 9, SEC_Y + 3, num, F(SANS_B, 11), (255, 255, 255), anchor="ma")
-    text(x + 24, SEC_Y + 2, kicker, F(SANS_B, 10), NAVY)
-    draw_art(art, x, SEC_Y + 22, SCW, 54)
-    hy = para(x, SEC_Y + 92, head, F(SERIF_B, 16), SCW, 18, INK, 2)
-    para(x, hy + 2, body, F(SANS, 10), SCW, 12, MUTED, 3)
-
-# =========================================================== briefs (illustrated)
-BR_Y = 636
-rule(M, BR_Y - 12, 1024 - M, INK, 2)
-briefs = [
+# =========================================================== the rest, illustrated
+GRID_Y = 464
+rule(M, GRID_Y - 10, 1024 - M, INK, 2)
+cards = [
+    ("4", "CHINA", "Tunnel fire kills 26 in Fujian", "tunnel"),
+    ("5", "PAKISTAN", "Reko Diq siege leaves eight dead", "mine"),
+    ("6", "UKRAINE", "Missiles strike Kyiv and the Kaniv dam", "ukraine"),
     ("7", "UK", "MI6 warns AI risk \u2018catastrophic\u2019", "ai"),
     ("8", "SAUDI ARABIA", "Houthi missile at Riyadh intercepted", "houthi"),
     ("9", "UNITED STATES", "Trump names Mike Waltz press secretary", "waltz"),
     ("10", "MARKETS", "Bitcoin slides to $42,000 in AI scare", "bitcoin"),
     ("11", "LEBANON", "Hezbollah blocks roads over disarmament", "hezbollah"),
-    ("12", "INDIA", "SpiceJet grounds flights for six days", "spicejet"),
+    ("12", "INDIA", "SpiceJet grounds all flights for six days", "spicejet"),
     ("13", "HAITI", "Salvadoran troops guard Haiti\u2019s port", "haiti"),
-    ("14", "EUROPE", "England seal 2027 World Cup place", "england"),
+    ("14", "EUROPE", "England seal a 2027 World Cup place", "england"),
+    ("15", "VENEZUELA", "Patron-saint Mass turns political", "venezuela"),
 ]
-BW = (INNER - 3 * 12) / 4
-for i, (num, kicker, head, art) in enumerate(briefs):
-    col, row = i % 4, i // 4
-    x = M + col * (BW + 12)
-    y = BR_Y + row * 66
-    text(x, y, num + "  " + kicker, F(SANS_B, 8.5), RED)
-    draw_art(art, x, y + 11, BW, 28)
-    para(x, y + 43, head, F(SERIF_B, 10), BW, 11, INK, 2)
+BW = (INNER - 2 * GAP) / 3
+CARD_H = 72
+for i, (num, kicker, head, art) in enumerate(cards):
+    col, row = i % 3, i // 3
+    x = M + col * (BW + GAP)
+    y = GRID_Y + row * (CARD_H + 2)
+    box(x, y, 17, 17, NAVY)
+    text(x + 8.5, y + 2.5, num, F(SANS_B, 10), (255, 255, 255), anchor="ma")
+    text(x + 22, y + 2, kicker, F(SANS_B, 9), NAVY)
+    draw_art(art, x, y + 18, BW, 30)
+    para(x, y + 51, head, F(SERIF_B, 11), BW, 12, INK, 2)
     if col:
-        d.rectangle(SX(x - 6, y, x - 5.4, y + 60), fill=RULE)
+        d.rectangle(SX(x - 8, y, x - 7.4, y + CARD_H), fill=RULE)
 
 # =========================================================== map + also
-MAP_Y = 774
+MAP_Y = 766
 rule(M, MAP_Y - 8, 1024 - M, INK, 2)
-MAP_W = 424
-MAP_H = 162
+MAP_W = 404
+MAP_H = 152
 box(M, MAP_Y, MAP_W, MAP_H, (238, 234, 224))
 
 
@@ -767,20 +781,19 @@ AX = M + MAP_W + 18
 AW = 1024 - M - AX
 text(AX, MAP_Y + 2, "ALSO ON 5 DECEMBER", F(SANS_B, 10), RED)
 also = [
-    ("15", "Mangione asks judge to cap sentence at 25 years"),
-    ("16", "Nvidia admits failed financial controls"),
-    ("17", "Manchester United fans block the team bus"),
-    ("18", "Hadjar takes maiden F1 pole in Abu Dhabi"),
-    ("19", "Chelsea beat Liverpool 3-0 at Stamford Bridge"),
-    ("20", "Serbia to halt arms exports to Israel"),
-    ("21", "Ceasefire lets Zaporizhzhia plant repair"),
-    ("22", "Two die crossing the Channel; toll now three"),
-    ("23", "Indiana reports its first measles death"),
-    ("24", "Greece's tax site knocked offline by cyberattack"),
-    ("25", "Chicago Med actor Marlyne Barrett dies at 48"),
-    ("26", "Trump pardons Billie Holiday, 67 years on"),
-    ("27", "Doha Forum: no exit plan from the US-Iran war"),
-    ("28", "Venezuela's patron-saint Mass turns political"),
+    ("16", "Mangione asks judge to cap sentence at 25 years"),
+    ("17", "Nvidia admits failed financial controls"),
+    ("18", "Manchester United fans block the team bus"),
+    ("19", "Hadjar takes maiden F1 pole in Abu Dhabi"),
+    ("20", "Chelsea beat Liverpool 3-0 at Stamford Bridge"),
+    ("21", "Serbia to halt arms exports to Israel"),
+    ("22", "Ceasefire lets Zaporizhzhia plant repair"),
+    ("23", "Two die crossing the Channel; toll now three"),
+    ("24", "Indiana reports its first measles death"),
+    ("25", "Greece's tax site knocked offline by cyberattack"),
+    ("26", "Chicago Med actor Marlyne Barrett dies at 48"),
+    ("27", "Trump pardons Billie Holiday, 67 years on"),
+    ("28", "Doha Forum: no exit plan from the US-Iran war"),
     ("29", "Chile's seabird colony rebounds 300-fold"),
     ("30", "Massachusetts mobile-home owners win a bid"),
     ("31", "Tasmania's tree rings show 2,000-year warming"),
@@ -789,7 +802,7 @@ ay = MAP_Y + 16
 for num, t in also:
     text(AX, ay, num, F(SANS_B, 9), MUTED)
     para(AX + 18, ay - 1, t, F(SANS, 9), AW - 18, 10.5, INK, 1)
-    ay += 8.4
+    ay += 8.8
 
 # =========================================================== footer
 rule(M, 972, 1024 - M, INK, 2)
