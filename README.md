@@ -7,6 +7,8 @@
 Entry for make.fun's bounty [Sum up 5 December's world news in one image](https://make.fun/bounty/news-image-20261205).
 
 `main.ts` validates and copies `entry.png` (1024x1024) to `/output/entry.png`.
+Every illustration is drawn in code (no bitmaps), so nothing is copied in and the
+whole page is reproducible from `generate.py`.
 `generate.py` draws the poster deterministically with Pillow: no network, no
 randomness, so two runs write the same bytes.
 
@@ -35,7 +37,7 @@ stories across six continents.
 Man United's blocked team bus, Hadjar's maiden F1 pole, Chelsea 3-0 Liverpool,
 Serbia halting arms exports to Israel, the Zaporizhzhia repair ceasefire, the
 Channel crossings, Indiana's measles death, Greece's cyberattack, Marlyne
-Barrett's death, Michael Caine's Rolex sale, and the Doha Forum on the US–Iran war.
+Barrett's death, Trump's pardon of Billie Holiday, and the Doha Forum on the US–Iran war.
 
 ## Run it
 
