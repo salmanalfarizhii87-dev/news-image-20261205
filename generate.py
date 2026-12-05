@@ -294,8 +294,8 @@ def art_tunnel(x, y, w, h):
     d.pieslice(SX(cx - r, top, cx + r, top + r * 2), 180, 360, fill=(116, 116, 112))
     box(cx - r, top + r, r * 2, y + h * 0.96 - (top + r), (116, 116, 112))
     ri = r * 0.86
-    d.pieslice(SX(cx - ri, top + r * 0.14, cx + ri, top + r * 0.14 + ri * 2), 180, 360, fill=(18, 18, 20))
-    box(cx - ri, top + r * 0.14 + ri, ri * 2, y + h * 0.96 - (top + r * 0.14 + ri), (18, 18, 20))
+    d.pieslice(SX(cx - ri, top + r * 0.14, cx + ri, top + r * 0.14 + ri * 2), 180, 360, fill=(58, 32, 18))
+    box(cx - ri, top + r * 0.14 + ri, ri * 2, y + h * 0.96 - (top + r * 0.14 + ri), (58, 32, 18))
     # road out of the mouth
     poly([(cx - ri, y + h * 0.96), (cx + ri, y + h * 0.96),
           (cx + ri * 0.8, y + h * 0.72), (cx - ri * 0.8, y + h * 0.72)], (44, 44, 46))
@@ -629,44 +629,67 @@ for i, (num, kicker, art, head, body, src) in enumerate(leads):
     hy = LEAD_Y + 118
     hy = para(x, hy, head, F(SERIF_B, 18), CW, 20, INK, 3)
     para(x, hy + 2, body, F(SANS, 9.5), CW, 11.4, MUTED, 2)
-    text(x, LEAD_Y + LEAD_H - 9, fit(src, F(SANS_B, 7.5), CW * 0.6), F(SANS_B, 7.5), RED)
+    text(x, LEAD_Y + LEAD_H - 24, fit(src, F(SANS_B, 7.5), CW * 0.6), F(SANS_B, 7.5), RED)
 
 # =========================================================== the rest, illustrated
-GRID_Y = 464
-rule(M, GRID_Y - 10, 1024 - M, INK, 2)
+GRID_Y = 456
+rule(M, GRID_Y - 12, 1024 - M, INK, 2)
 cards = [
-    ("4", "CHINA", "Tunnel fire kills 26 in Fujian", "tunnel"),
-    ("5", "PAKISTAN", "Reko Diq siege leaves eight dead", "mine"),
-    ("6", "UKRAINE", "Missiles strike Kyiv and the Kaniv dam", "ukraine"),
-    ("7", "UK", "MI6 warns AI risk \u2018catastrophic\u2019", "ai"),
-    ("8", "SAUDI ARABIA", "Houthi missile at Riyadh intercepted", "houthi"),
-    ("9", "UNITED STATES", "Trump names Mike Waltz press secretary", "waltz"),
-    ("10", "MARKETS", "Bitcoin slides to $42,000 in AI scare", "bitcoin"),
-    ("11", "LEBANON", "Hezbollah blocks roads over disarmament", "hezbollah"),
-    ("12", "INDIA", "SpiceJet grounds all flights for six days", "spicejet"),
-    ("13", "HAITI", "Salvadoran troops guard Haiti\u2019s port", "haiti"),
-    ("14", "EUROPE", "England seal a 2027 World Cup place", "england"),
-    ("15", "VENEZUELA", "Patron-saint Mass turns political", "venezuela"),
+    ("4", "CHINA", "Tunnel fire kills 26 in Fujian",
+     "A lorry's tyres caught fire in the Jikeng tunnel; most of the dead were on a bus.",
+     "tunnel"),
+    ("5", "PAKISTAN", "Reko Diq siege leaves eight dead",
+     "Gunmen raided Barrick's copper-gold camp; the army said all were killed.",
+     "mine"),
+    ("6", "UKRAINE", "Missiles strike Kyiv and the Kaniv dam",
+     "Twelve killed as Russia hit power sites and the Dnipro dam.",
+     "ukraine"),
+    ("7", "UK", "MI6 warns AI risk is 'catastrophic'",
+     "The spy chief urged crisis hotlines with China on AI and cyber.",
+     "ai"),
+    ("8", "SAUDI ARABIA", "Houthi missile at Riyadh intercepted",
+     "Air defences downed a ballistic missile; a drone followed.",
+     "houthi"),
+    ("9", "UNITED STATES", "Trump names Mike Waltz press secretary",
+     "The UN ambassador moves to the podium after a White House reshuffle.",
+     "waltz"),
+    ("10", "MARKETS", "Bitcoin slides to $42,000 in AI scare",
+     "Its lowest since 2024, on fears AI could break crypto's maths.",
+     "bitcoin"),
+    ("11", "LEBANON", "Hezbollah blocks roads over disarmament",
+     "Supporters protest the referral of an explosives case to the courts.",
+     "hezbollah"),
+    ("12", "INDIA", "SpiceJet grounds all flights for six days",
+     "The cash-strapped carrier halts scheduled services until 11 December.",
+     "spicejet"),
 ]
 BW = (INNER - 2 * GAP) / 3
-CARD_H = 72
-for i, (num, kicker, head, art) in enumerate(cards):
+CARD_H = 106
+ACCENT = [RED, NAVY, TEAL, (120, 84, 150), GOLD, (60, 110, 90)]
+TINTS = [(250, 244, 238), (240, 244, 250), (238, 247, 246),
+         (247, 242, 250), (252, 248, 234), (240, 247, 240)]
+for i, (num, kicker, head, why, art) in enumerate(cards):
     col, row = i % 3, i // 3
     x = M + col * (BW + GAP)
-    y = GRID_Y + row * (CARD_H + 2)
-    box(x, y, 17, 17, NAVY)
-    text(x + 8.5, y + 2.5, num, F(SANS_B, 10), (255, 255, 255), anchor="ma")
-    text(x + 22, y + 2, kicker, F(SANS_B, 9), NAVY)
-    draw_art(art, x, y + 18, BW, 30)
-    para(x, y + 51, head, F(SERIF_B, 11), BW, 12, INK, 2)
+    y = GRID_Y + row * (CARD_H + 3)
+    accent = ACCENT[i % len(ACCENT)]
+    tint = TINTS[i % len(TINTS)]
+    box(x, y, BW, CARD_H, tint)
+    d.rectangle(SX(x, y, x + BW, y + 1.6), fill=accent)
+    text(x + 24, y + 4.5, fit(kicker, F(SANS_B, 8.5), BW - 30), F(SANS_B, 8.5), accent)
+    draw_art(art, x + 5, y + 21, BW - 10, 38)
+    box(x + 5, y + 3, 15, 15, accent)
+    text(x + 12.5, y + 5.2, num, F(SANS_B, 9), (255, 255, 255), anchor="ma")
+    hy = para(x + 5, y + 63, head, F(SERIF_B, 11.5), BW - 10, 12.5, INK, 2)
+    para(x + 5, hy + 1, why, F(SANS, 8.2), BW - 10, 9.4, MUTED, 2)
     if col:
         d.rectangle(SX(x - 8, y, x - 7.4, y + CARD_H), fill=RULE)
 
 # =========================================================== map + also
-MAP_Y = 766
+MAP_Y = 774
 rule(M, MAP_Y - 8, 1024 - M, INK, 2)
-MAP_W = 404
-MAP_H = 152
+MAP_W = 392
+MAP_H = 168
 box(M, MAP_Y, MAP_W, MAP_H, (238, 234, 224))
 
 
