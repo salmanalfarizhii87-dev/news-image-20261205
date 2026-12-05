@@ -400,12 +400,174 @@ def draw_art(kind, x, y, w, h):
     img.paste(layer, (0, 0), mask)
 
 
+
+
+def art_ai(x, y, w, h):
+    """MI6 warning on AI: a chip with a warning lamp, Union-flag ground."""
+    box(x, y, w, h, (36, 40, 66))
+    for i in range(3):
+        box(x, y + h * (0.80 + i * 0.07), w, h * 0.07,
+            (26, 46, 96) if i % 2 == 0 else (250, 248, 243))
+    cx, cy = x + w * 0.5, y + h * 0.38
+    box(cx - w * 0.17, cy - h * 0.17, w * 0.34, h * 0.34, (74, 66, 132), (168, 152, 246), r=4, width=2)
+    for i in range(4):
+        line(cx - w * 0.22, cy - h * 0.10 + i * h * 0.07, cx - w * 0.17,
+             cy - h * 0.10 + i * h * 0.07, (168, 152, 246), 2)
+        line(cx + w * 0.17, cy - h * 0.10 + i * h * 0.07, cx + w * 0.22,
+             cy - h * 0.10 + i * h * 0.07, (168, 152, 246), 2)
+    text(cx, cy - h * 0.06, "AI", F(SANS_B, 15), (232, 228, 250), anchor="ma")
+    poly([(cx + w * 0.26, cy + h * 0.04), (cx + w * 0.36, cy + h * 0.26),
+          (cx + w * 0.16, cy + h * 0.26)], (240, 186, 62))
+    text(cx + w * 0.26, cy + h * 0.10, "!", F(SANS_B, 11), (40, 32, 20), anchor="ma")
+
+
+def art_houthi(x, y, w, h):
+    """A ballistic missile tracked and broken up over a night city."""
+    box(x, y, w, h, (18, 26, 44))
+    for sx, sy in ((0.10, 0.14), (0.24, 0.30), (0.86, 0.18), (0.72, 0.34)):
+        ell(x + w * sx, y + h * sy, x + w * sx + 1.8, y + h * sy + 1.8, (206, 214, 232))
+    for bx, bh in ((0.06, 0.22), (0.16, 0.30), (0.78, 0.26), (0.88, 0.18)):
+        box(x + w * bx, y + h * 0.92 - h * bh, w * 0.08, h * bh, (44, 54, 76))
+        box(x + w * bx + 2, y + h * 0.92 - h * bh + 4, 2, 2.6, (240, 200, 120))
+    box(x, y + h * 0.92, w, h * 0.08, (26, 34, 52))
+    # interceptor trail arcing up, and the burst
+    pts = [(x + w * 0.20 + i * w * 0.045, y + h * 0.86 - math.sin(i / 8 * math.pi * 0.75) * h * 0.52)
+           for i in range(9)]
+    for i in range(len(pts) - 1):
+        line(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], (236, 242, 250), 2)
+    bx_, by_ = pts[-1]
+    for k in range(8):
+        a = math.radians(k * 45 + 20)
+        r = h * 0.20
+        poly([(bx_, by_), (bx_ + r * math.cos(a - 0.16), by_ + r * math.sin(a - 0.16)),
+              (bx_ + r * math.cos(a + 0.16), by_ + r * math.sin(a + 0.16))], (250, 198, 92))
+
+
+def art_waltz(x, y, w, h):
+    """A podium and microphones: the press-secretary announcement."""
+    box(x, y, w, h, (226, 222, 212))
+    # flag wall
+    box(x, y, w, h * 0.34, (26, 46, 96))
+    for i in range(4):
+        box(x + i * w * 0.25, y + h * 0.08, w * 0.10, h * 0.04, (250, 248, 243))
+    box(x, y + h * 0.34, w, h * 0.66, (238, 234, 224))
+    # podium
+    poly([(x + w * 0.24, y + h * 0.96), (x + w * 0.76, y + h * 0.96),
+          (x + w * 0.68, y + h * 0.52), (x + w * 0.32, y + h * 0.52)], (30, 42, 68))
+    box(x + w * 0.32, y + h * 0.48, w * 0.36, h * 0.06, (46, 60, 90))
+    # seal
+    ell(x + w * 0.44, y + h * 0.62, x + w * 0.56, y + h * 0.80, (196, 164, 74))
+    # microphones
+    for mx in (0.42, 0.50, 0.58):
+        line(x + w * mx, y + h * 0.46, x + w * mx, y + h * 0.28, (60, 62, 66), 2)
+        ell(x + w * (mx - 0.028), y + h * 0.20, x + w * (mx + 0.028), y + h * 0.30, (52, 54, 58))
+
+
+def art_bitcoin(x, y, w, h):
+    """Bitcoin's fall: a big coin and a red line heading down."""
+    box(x, y, w, h, (20, 24, 34))
+    # grid
+    for i in range(1, 4):
+        line(x, y + h * i / 4, x + w, y + h * i / 4, (34, 40, 54), 1)
+    cx, cy = x + w * 0.34, y + h * 0.42
+    ell(cx - w * 0.20, cy - h * 0.32, cx + w * 0.20, cy + h * 0.32, (238, 160, 44))
+    ell(cx - w * 0.16, cy - h * 0.26, cx + w * 0.16, cy + h * 0.26, (250, 196, 96))
+    text(cx, cy - h * 0.06, "B", F(SERIF_B, 26), (72, 44, 10), anchor="ma")
+    # falling line
+    pts = [(x + w * 0.52 + i * w * 0.075, y + h * (0.24 + i * 0.085 + (i % 2) * 0.03))
+           for i in range(6)]
+    for i in range(len(pts) - 1):
+        line(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], (222, 78, 68), 3)
+    poly([(pts[-1][0], pts[-1][1] - h * 0.09), (pts[-1][0] + w * 0.08, pts[-1][1] + h * 0.02),
+          (pts[-1][0] - w * 0.01, pts[-1][1] + h * 0.04)], (222, 78, 68))
+
+
+def art_hezbollah(x, y, w, h):
+    """Protest: a crowd of placards and a blocked road."""
+    box(x, y, w, h, (226, 214, 190))
+    box(x, y + h * 0.70, w, h * 0.30, (86, 82, 76))
+    for i in range(5):
+        line(x + w * 0.18, y + h * 0.80, x + w * (0.80 - i * 0.04), y + h * 0.80, (222, 218, 208), 2)
+    for i, (fx, fh) in enumerate(((0.14, 0.34), (0.30, 0.42), (0.46, 0.30), (0.62, 0.38), (0.78, 0.32))):
+        cx_ = x + w * fx
+        line(cx_ + w * 0.02, y + h * 0.70, cx_ + w * 0.03, y + h * (0.70 - fh), (70, 66, 60), 1.6)
+        box(cx_ - w * 0.03, y + h * (0.70 - fh - 0.16), w * 0.12, h * 0.14,
+            (176, 44, 44) if i % 2 == 0 else (240, 236, 226), (70, 66, 60), width=1)
+        ell(cx_ - w * 0.014, y + h * 0.60, cx_ + w * 0.014, y + h * 0.68, (86, 72, 58))
+
+
+def art_spicejet(x, y, w, h):
+    """A grounded airliner, nose down, engines cold."""
+    box(x, y, w, h, (176, 200, 216))
+    for i in range(3):
+        ell(x + w * (0.10 + i * 0.28), y + h * 0.12, x + w * (0.24 + i * 0.28), y + h * 0.24,
+            (208, 224, 236))
+    box(x, y + h * 0.74, w, h * 0.26, (118, 126, 118))
+    # fuselage
+    cx, cy = x + w * 0.50, y + h * 0.52
+    box(cx - w * 0.30, cy - h * 0.09, w * 0.60, h * 0.18, (250, 250, 248), (70, 78, 86), r=8, width=1.6)
+    poly([(cx + w * 0.30, cy - h * 0.09), (cx + w * 0.38, cy - h * 0.03),
+          (cx + w * 0.38, cy + h * 0.03), (cx + w * 0.30, cy + h * 0.09)], (250, 250, 248),
+         (70, 78, 86), 1.6)
+    poly([(cx - w * 0.04, cy + h * 0.08), (cx + w * 0.10, cy + h * 0.08),
+          (cx + w * 0.06, cy + h * 0.24), (cx - w * 0.02, cy + h * 0.24)], (222, 66, 60))
+    poly([(cx - w * 0.26, cy - h * 0.08), (cx - w * 0.10, cy - h * 0.08),
+          (cx - w * 0.14, cy - h * 0.24), (cx - w * 0.24, cy - h * 0.24)], (222, 66, 60))
+    for wx in (cx - w * 0.16, cx + w * 0.14):
+        ell(wx - w * 0.04, cy + h * 0.06, wx + w * 0.04, cy + h * 0.16, (44, 48, 54))
+    for i in range(4):
+        box(cx - w * 0.22 + i * w * 0.08, cy - h * 0.05, w * 0.045, h * 0.035, (90, 110, 130))
+
+
+def art_haiti(x, y, w, h):
+    """Port-au-Prince: a container port, troops, the sea."""
+    box(x, y, w, h, (150, 196, 210))
+    box(x, y + h * 0.58, w, h * 0.42, (26, 78, 96))
+    for i in range(3):
+        line(x, y + h * (0.66 + i * 0.10), x + w, y + h * (0.66 + i * 0.10), (44, 104, 122), 1.4)
+    # cranes
+    for cx_ in (0.16, 0.52):
+        bx = x + w * cx_
+        line(bx, y + h * 0.62, bx, y + h * 0.20, (232, 196, 76), 3)
+        line(bx, y + h * 0.22, bx + w * 0.20, y + h * 0.16, (232, 196, 76), 3)
+        line(bx + w * 0.18, y + h * 0.17, bx + w * 0.18, y + h * 0.30, (200, 168, 62), 1.6)
+    # containers
+    for i, col in enumerate(((196, 74, 62), (48, 104, 148), (222, 176, 68), (86, 142, 96))):
+        box(x + w * (0.06 + i * 0.13), y + h * 0.66, w * 0.11, h * 0.10, col)
+    # two soldiers
+    for fx in (0.70, 0.82):
+        cx_ = x + w * fx
+        ell(cx_ - w * 0.018, y + h * 0.44, cx_ + w * 0.018, y + h * 0.52, (60, 74, 62))
+        box(cx_ - w * 0.024, y + h * 0.52, w * 0.048, h * 0.14, (52, 64, 54))
+
+
+def art_england(x, y, w, h):
+    """England's World Cup place: a ball and the St George cross."""
+    box(x, y, w, h, (34, 92, 62))
+    box(x, y + h * 0.76, w, h * 0.24, (28, 74, 52))
+    for i in range(3):
+        box(x + w * (0.10 + i * 0.30), y + h * 0.60, w * 0.20, h * 0.16, (44, 104, 72))
+    box(x + w * 0.10, y + h * 0.14, w * 0.44, h * 0.30, (250, 248, 243))
+    box(x + w * 0.28, y + h * 0.14, w * 0.08, h * 0.30, (196, 54, 54))
+    box(x + w * 0.10, y + h * 0.26, w * 0.44, h * 0.06, (196, 54, 54))
+    cx, cy = x + w * 0.70, y + h * 0.58
+    ell(cx - w * 0.16, cy - h * 0.20, cx + w * 0.16, cy + h * 0.20, (250, 250, 248), (44, 44, 44), 1.6)
+    poly([(cx - w * 0.05, cy - h * 0.14), (cx + w * 0.05, cy - h * 0.14),
+          (cx + w * 0.06, cy), (cx - w * 0.06, cy)], (40, 40, 40))
+    for a in (30, 150, 270):
+        rr = math.radians(a)
+        line(cx, cy, cx + w * 0.16 * math.cos(rr), cy + h * 0.20 * math.sin(rr), (44, 44, 44), 1.2)
+
+
 ART = {"gambia": art_gambia, "hormuz": art_hormuz, "fort": art_fort,
-       "tunnel": art_tunnel, "ukraine": art_ukraine, "mine": art_mine}
+       "tunnel": art_tunnel, "ukraine": art_ukraine, "mine": art_mine,
+       "ai": art_ai, "houthi": art_houthi, "waltz": art_waltz, "bitcoin": art_bitcoin,
+       "hezbollah": art_hezbollah, "spicejet": art_spicejet, "haiti": art_haiti,
+       "england": art_england}
 
 # =========================================================== leads
 LEAD_Y = 228
-LEAD_H = 232
+LEAD_H = 238
 GAP = 16
 CW = (INNER - 2 * GAP) / 3
 
@@ -430,30 +592,27 @@ for i, (num, kicker, art, head, body, src) in enumerate(leads):
     box(x, LEAD_Y, 20, 20, RED if i == 0 else NAVY)
     text(x + 10, LEAD_Y + 4, num, F(SANS_B, 12), (255, 255, 255), anchor="ma")
     text(x + 26, LEAD_Y + 3, fit(kicker, F(SANS_B, 10), CW - 30), F(SANS_B, 10), RED if i == 0 else NAVY)
-    draw_art(art, x, LEAD_Y + 24, CW, 100)
+    draw_art(art, x, LEAD_Y + 24, CW, 88)
     chip = "5 DEC"
     cw_ = tw(chip, F(SANS_B, 8)) + 8
-    box(x + CW - cw_, LEAD_Y + 24 + 100 - 13, cw_, 12, (250, 248, 243))
-    text(x + CW - cw_ + 4, LEAD_Y + 24 + 100 - 10.5, chip, F(SANS_B, 8), RED)
+    box(x + CW - cw_, LEAD_Y + 24 + 88 - 13, cw_, 12, (250, 248, 243))
+    text(x + CW - cw_ + 4, LEAD_Y + 24 + 88 - 10.5, chip, F(SANS_B, 8), RED)
 
-    hy = LEAD_Y + 130
+    hy = LEAD_Y + 120
     hy = para(x, hy, head, F(SERIF_B, 19), CW, 21, INK, 3)
     para(x, hy + 4, body, F(SANS, 10.5), CW, 13, MUTED, 3)
-    text(x, LEAD_Y + LEAD_H - 1, fit(src, F(SANS_B, 8), CW * 0.6), F(SANS_B, 8), RED)
+    text(x, LEAD_Y + LEAD_H - 8, fit(src, F(SANS_B, 8), CW * 0.6), F(SANS_B, 8), RED)
 
 # =========================================================== second reads
-SEC_Y = 490
+SEC_Y = 486
 rule(M, SEC_Y - 10, 1024 - M, INK, 2)
 seconds = [
     ("4", "CHINA", "Tunnel fire kills 26 in Fujian",
-     "A lorry's tyres caught fire in the Jikeng tunnel, trapping 58 vehicles; "
-     "most of the dead were on a bus behind it.", "tunnel"),
+     "58 vehicles trapped; most of the dead were on a bus.", "tunnel"),
     ("5", "PAKISTAN", "Reko Diq siege leaves eight dead",
-     "Gunmen stormed Barrick's copper-gold camp in Balochistan; the army said "
-     "all the attackers were killed.", "mine"),
-    ("6", "UKRAINE", "Missiles cut power and hit the Dnipro dam",
-     "Twelve were killed as missiles and drones hit Kyiv and the Kaniv dam on "
-     "the Dnipro.", "ukraine"),
+     "The army said all the attackers at Barrick's camp were killed.", "mine"),
+    ("6", "UKRAINE", "Missiles strike Kyiv",
+     "Twelve killed; the Kaniv dam was hit.", "ukraine"),
 ]
 SCW = (INNER - 2 * GAP) / 3
 for i, (num, kicker, head, body, art) in enumerate(seconds):
@@ -461,38 +620,39 @@ for i, (num, kicker, head, body, art) in enumerate(seconds):
     box(x, SEC_Y, 18, 18, NAVY)
     text(x + 9, SEC_Y + 3, num, F(SANS_B, 11), (255, 255, 255), anchor="ma")
     text(x + 24, SEC_Y + 2, kicker, F(SANS_B, 10), NAVY)
-    draw_art(art, x, SEC_Y + 22, SCW, 62)
+    draw_art(art, x, SEC_Y + 22, SCW, 54)
     hy = para(x, SEC_Y + 92, head, F(SERIF_B, 16), SCW, 18, INK, 2)
     para(x, hy + 2, body, F(SANS, 10), SCW, 12, MUTED, 3)
 
-# =========================================================== briefs
-BR_Y = 660
-rule(M, BR_Y - 10, 1024 - M, INK, 2)
+# =========================================================== briefs (illustrated)
+BR_Y = 636
+rule(M, BR_Y - 12, 1024 - M, INK, 2)
 briefs = [
-    ("7", "UK", "MI6 chief warns AI brings \u2018catastrophic\u2019 risk"),
-    ("8", "SAUDI ARABIA", "Houthi missile at Riyadh intercepted"),
-    ("9", "UNITED STATES", "Trump names Mike Waltz press secretary"),
-    ("10", "MARKETS", "Bitcoin slides to $42,000 in AI-scare selloff"),
-    ("11", "LEBANON", "Hezbollah blocks roads over disarmament"),
-    ("12", "INDIA", "SpiceJet grounds flights for six days"),
-    ("13", "HAITI", "Salvadoran troops guard port from gangs"),
-    ("14", "EUROPE", "England seal 2027 World Cup place"),
+    ("7", "UK", "MI6 warns AI risk \u2018catastrophic\u2019", "ai"),
+    ("8", "SAUDI ARABIA", "Houthi missile at Riyadh intercepted", "houthi"),
+    ("9", "UNITED STATES", "Trump names Mike Waltz press secretary", "waltz"),
+    ("10", "MARKETS", "Bitcoin slides to $42,000 in AI scare", "bitcoin"),
+    ("11", "LEBANON", "Hezbollah blocks roads over disarmament", "hezbollah"),
+    ("12", "INDIA", "SpiceJet grounds flights for six days", "spicejet"),
+    ("13", "HAITI", "Salvadoran troops guard Haiti\u2019s port", "haiti"),
+    ("14", "EUROPE", "England seal 2027 World Cup place", "england"),
 ]
-BW = (INNER - 3 * 14) / 4
-for i, (num, kicker, head) in enumerate(briefs):
+BW = (INNER - 3 * 12) / 4
+for i, (num, kicker, head, art) in enumerate(briefs):
     col, row = i % 4, i // 4
-    x = M + col * (BW + 14)
-    y = BR_Y + row * 50
-    text(x, y, num + "  " + kicker, F(SANS_B, 9), RED)
-    para(x, y + 12, head, F(SERIF_B, 12), BW, 14, INK, 2)
+    x = M + col * (BW + 12)
+    y = BR_Y + row * 66
+    text(x, y, num + "  " + kicker, F(SANS_B, 8.5), RED)
+    draw_art(art, x, y + 11, BW, 28)
+    para(x, y + 43, head, F(SERIF_B, 10), BW, 11, INK, 2)
     if col:
-        d.rectangle(SX(x - 7, y, x - 6.4, y + 42), fill=RULE)
+        d.rectangle(SX(x - 6, y, x - 5.4, y + 60), fill=RULE)
 
 # =========================================================== map + also
-MAP_Y = 764
+MAP_Y = 774
 rule(M, MAP_Y - 8, 1024 - M, INK, 2)
 MAP_W = 424
-MAP_H = 176
+MAP_H = 162
 box(M, MAP_Y, MAP_W, MAP_H, (238, 234, 224))
 
 
@@ -598,14 +758,14 @@ for lat, lon, name, big, dx, dy in pins:
         box(lx - 1.5, ly - 1.5, tw(name, F(SANS_B, 7.5)) + 3, 9, (250, 248, 243))
         text(lx, ly, name, F(SANS_B, 7.5), RED)
 
-text(M, MAP_Y + MAP_H + 6, "WHERE IT HAPPENED", F(SANS_B, 10), NAVY)
-text(M, MAP_Y + MAP_H + 18, "14 places across six continents; red marks the day's leads.",
-     F(SANS, 9), MUTED)
+text(M, MAP_Y + MAP_H + 4, "WHERE IT HAPPENED", F(SANS_B, 9.5), NAVY)
+text(M, MAP_Y + MAP_H + 15, "14 places across six continents; red marks the day's leads.",
+     F(SANS, 8), MUTED)
 
 # also column
 AX = M + MAP_W + 18
 AW = 1024 - M - AX
-text(AX, MAP_Y - 2, "ALSO ON 5 DECEMBER", F(SANS_B, 10), RED)
+text(AX, MAP_Y + 2, "ALSO ON 5 DECEMBER", F(SANS_B, 10), RED)
 also = [
     ("15", "Mangione asks judge to cap sentence at 25 years"),
     ("16", "Nvidia admits failed financial controls"),
@@ -625,11 +785,11 @@ also = [
     ("30", "Massachusetts mobile-home owners win a bid"),
     ("31", "Tasmania's tree rings show 2,000-year warming"),
 ]
-ay = MAP_Y + 12
+ay = MAP_Y + 16
 for num, t in also:
     text(AX, ay, num, F(SANS_B, 9), MUTED)
     para(AX + 18, ay - 1, t, F(SANS, 9), AW - 18, 10.5, INK, 1)
-    ay += 11.0
+    ay += 8.4
 
 # =========================================================== footer
 rule(M, 972, 1024 - M, INK, 2)

@@ -16,8 +16,9 @@ randomness, so two runs write the same bytes.
 
 A newspaper front page for Saturday 5 December 2026: masthead with the date,
 a UTC timeline of the day, a six-figure stat strip, three illustrated leads,
-three second reads, eight briefs, a world map of where it happened, and a dated
-"also" column — 31 stories across six continents.
+three second reads, eight illustrated briefs, a world map of where it happened,
+and a dated "also" column — 31 stories across six continents, 14 of them
+illustrated. Every illustration is vector art drawn in `generate.py`.
 
 1. **The Gambia** — 1.1m voters drop marbles into drums; Barrow seeks a third term.
 2. **Strait of Hormuz** — a US F-16 goes down; the pilot is pulled from the sea.
