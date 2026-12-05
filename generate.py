@@ -119,65 +119,6 @@ def line(x1, y1, x2, y2, fill, width=1):
 M = 26
 INNER = 1024 - 2 * M
 
-# =========================================================== masthead
-text(M, 20, "THE WORLD IN ONE DAY", F(SANS_B, 11), MUTED)
-text(M + 150, 20, "|", F(SANS, 11), RULE)
-text(M + 162, 20, "EVERY STORY HERE HAPPENED OR WAS FIRST REPORTED ON SATURDAY 5 DEC 2026",
-     F(SANS_B, 11), RED)
-
-head_f = F(SERIF_B, 47)
-text(M - 1, 38, "Saturday 5 December 2026", head_f, INK)
-right_f = F(SANS_B, 11)
-text(1024 - M, 44, "31 STORIES  \u00b7  6 CONTINENTS", right_f, MUTED, anchor="ra")
-text(1024 - M, 60, "ALL TIMES UTC", right_f, MUTED, anchor="ra")
-text(1024 - M, 76, "ORIGINAL VECTOR ART", right_f, MUTED, anchor="ra")
-
-rule(M, 100, 1024 - M, INK, 3)
-text(M, 108, "Gambia votes  \u00b7  F-16 downed in Hormuz  \u00b7  Fort Hood firing squad  \u00b7  "
-     "Ukraine's power cut  \u00b7  Bitcoin at $42,000  \u00b7  Reko Diq hostages",
-     F(SERIF, 14), INK)
-rule(M, 130, 1024 - M, RULE, 1)
-
-# =========================================================== the day in UTC
-TL_Y = 134
-rule(M, TL_Y, 1024 - M, RULE, 1)
-text(M, TL_Y + 8, "THE DAY IN UTC", F(SANS_B, 9), RED)
-timeline = [
-    ("00:50", "Fujian tunnel fire kills 26"),
-    ("05:00", "Gambia polls open"),
-    ("08:00", "Houthi missile downed at Riyadh"),
-    ("13:08", "Hasan strapped in at Fort Hood"),
-    ("17:00", "Gambia polls close, count begins"),
-    ("19:00", "Fort Hood: death declared"),
-]
-tx = M + 104
-step = ((1024 - M) - tx) / len(timeline)
-line(tx - step * 0.5, TL_Y + 14, 1024 - M, TL_Y + 14, RULE, 1)
-for i, (t, label) in enumerate(timeline):
-    cx = tx + i * step
-    ell(cx - 2.6, TL_Y + 11.4, cx + 2.6, TL_Y + 16.6, RED if i in (0, 3) else NAVY)
-    text(cx, TL_Y + 3, t, F(SANS_B, 8.5), INK, anchor="ma")
-    text(cx, TL_Y + 19, fit(label, F(SANS, 7.5), step - 2), F(SANS, 7.5), MUTED, anchor="ma")
-rule(M, TL_Y + 32, 1024 - M, RULE, 1)
-
-# =========================================================== stat strip
-stats = [
-    ("1.1m", "Gambians registered to vote"),
-    ("26", "killed in Fujian tunnel fire"),
-    ("12", "killed by Russian strikes"),
-    ("65 yrs", "since last US execution"),
-    ("$42k", "Bitcoin, lowest since 2024"),
-    ("6 days", "SpiceJet flights suspended"),
-]
-SW = INNER / 6
-for i, (big, small) in enumerate(stats):
-    x = M + i * SW
-    text(x, 172, big, F(SERIF_B, 25), RED if i % 3 == 0 else NAVY)
-    text(x, 202, fit(small, F(SANS, 9.5), SW - 12), F(SANS, 9.5), MUTED)
-    if i:
-        d.rectangle(SX(x - 8, 172, x - 7, 210), fill=RULE)
-rule(M, 218, 1024 - M, INK, 2)
-
 # =========================================================== art helpers
 def art_gambia(x, y, w, h):
     box(x, y, w, h, (242, 236, 224))
@@ -593,9 +534,61 @@ ART = {"gambia": art_gambia, "hormuz": art_hormuz, "fort": art_fort,
        "hezbollah": art_hezbollah, "spicejet": art_spicejet, "haiti": art_haiti,
        "england": art_england, "venezuela": art_venezuela}
 
+# =========================================================== masthead
+d.rectangle(SX(0, 0, 1024, 130), fill=NAVY)
+text(M, 15, "THE WORLD IN ONE DAY", F(SANS_B, 10.5), GOLD)
+text(1024 - M, 15, "27 STORIES  \u00b7  6 CONTINENTS  \u00b7  ALL 5 DEC 2026  \u00b7  UTC",
+     F(SANS_B, 9), (198, 208, 224), anchor="ra")
+text(M - 1, 26, "Saturday 5 December 2026", F(SERIF_B, 45), (252, 250, 244))
+text(M, 98, fit("Gambia votes  \u00b7  F-16 downed in Hormuz  \u00b7  Fort Hood firing squad  \u00b7  "
+                "Ukraine's power cuts  \u00b7  Bitcoin at $42,000  \u00b7  Reko Diq siege",
+                F(SERIF, 12.5), INNER), F(SERIF, 12.5), (212, 220, 234))
+
+rule(0, 130, 1024, RED, 2.5)
+
+# =========================================================== the day in UTC
+TL_Y = 136
+text(M, TL_Y + 5, "THE DAY IN UTC", F(SANS_B, 8.5), RED)
+timeline = [
+    ("00:50", "Fujian tunnel fire kills 26"),
+    ("05:00", "Gambia polls open"),
+    ("08:00", "Houthi missile downed at Riyadh"),
+    ("13:08", "Hasan strapped in at Fort Hood"),
+    ("17:00", "Gambia polls close, count begins"),
+    ("19:00", "Fort Hood: death declared"),
+]
+tx = M + 100
+step = ((1024 - M) - tx) / len(timeline)
+line(tx - step * 0.5, TL_Y + 13, 1024 - M, TL_Y + 13, RULE, 1)
+for i, (t, label) in enumerate(timeline):
+    cx = tx + i * step
+    ell(cx - 2.4, TL_Y + 10.6, cx + 2.4, TL_Y + 15.4, RED if i in (0, 3) else NAVY)
+    text(cx, TL_Y + 1.5, t, F(SANS_B, 8), INK, anchor="ma")
+    text(cx, TL_Y + 17, fit(label, F(SANS, 7.2), step - 3), F(SANS, 7.2), MUTED, anchor="ma")
+rule(M, TL_Y + 30, 1024 - M, RULE, 1)
+
+# =========================================================== stat strip
+text(M, 170, "SATURDAY IN NUMBERS", F(SANS_B, 7.5), RED)
+stats = [
+    ("1.1m", "Gambians registered to vote"),
+    ("26", "killed in Fujian tunnel fire"),
+    ("12", "killed by Russian strikes"),
+    ("65 yrs", "since last US execution"),
+    ("$42k", "Bitcoin, lowest since 2024"),
+    ("6 days", "SpiceJet flights suspended"),
+]
+SW = INNER / 6
+for i, (big, small) in enumerate(stats):
+    x = M + i * SW
+    text(x, 181, big, F(SERIF_B, 23), RED if i % 3 == 0 else NAVY)
+    text(x, 209, fit(small, F(SANS, 8.5), SW - 10), F(SANS, 8.5), MUTED)
+    if i:
+        d.rectangle(SX(x - 8, 181, x - 7.2, 220), fill=RULE)
+rule(M, 230, 1024 - M, INK, 2)
+
 # =========================================================== leads
-LEAD_Y = 228
-LEAD_H = 228
+LEAD_Y = 242
+LEAD_H = 280
 GAP = 16
 CW = (INNER - 2 * GAP) / 3
 
@@ -603,96 +596,96 @@ leads = [
     ("1", "THE GAMBIA  \u00b7  ELECTION", "gambia",
      "Gambia counts marbles as Barrow seeks a third term",
      "1.1m voters dropped marbles into drums at 1,773 stations; results were "
-     "due on Sunday.", "IEC \u00b7 AFP"),
+     "due on Sunday.",
+     "Only the second vote since Jammeh's 2017 exit; a third term would test "
+     "the country's term limits.", "IEC \u00b7 AFP"),
     ("2", "STRAIT OF HORMUZ  \u00b7  IRAN WAR", "hormuz",
      "US F-16 goes down in Hormuz; pilot pulled from the sea",
      "The pilot ejected off Oman and was rescued; Iran said US command fired on "
-     "its own jet.", "CENTCOM \u00b7 IRNA"),
+     "its own jet.",
+     "A US jet lost over the strait, and the war's two sides tell it differently.",
+     "CENTCOM \u00b7 IRNA"),
     ("3", "FORT HOOD  \u00b7  UNITED STATES", "fort",
      "Firing squad executes Fort Hood shooter Nidal Hasan",
      "Thirteen soldiers fired at the Texas base: the first US military execution "
-     "since 1961.", "US Army \u00b7 AP"),
+     "since 1961.",
+     "The first federal execution in 65 years, 17 years after the 2009 massacre.",
+     "US Army \u00b7 AP"),
 ]
 
-for i, (num, kicker, art, head, body, src) in enumerate(leads):
+for i, (num, kicker, art, head, body, why, src) in enumerate(leads):
     x = M + i * (CW + GAP)
-    # number badge
-    box(x, LEAD_Y, 20, 20, RED if i == 0 else NAVY)
-    text(x + 10, LEAD_Y + 4, num, F(SANS_B, 12), (255, 255, 255), anchor="ma")
-    text(x + 26, LEAD_Y + 3, fit(kicker, F(SANS_B, 10), CW - 30), F(SANS_B, 10), RED if i == 0 else NAVY)
-    draw_art(art, x, LEAD_Y + 24, CW, 88)
+    accent = RED if i == 0 else NAVY
+    box(x, LEAD_Y, 19, 19, accent)
+    text(x + 9.5, LEAD_Y + 3.5, num, F(SANS_B, 11), (255, 255, 255), anchor="ma")
+    text(x + 24, LEAD_Y + 3, fit(kicker, F(SANS_B, 9.5), CW - 26), F(SANS_B, 9.5), accent)
+    draw_art(art, x, LEAD_Y + 22, CW, 92)
     chip = "5 DEC"
-    cw_ = tw(chip, F(SANS_B, 8)) + 8
-    box(x + CW - cw_, LEAD_Y + 24 + 88 - 13, cw_, 12, (250, 248, 243))
-    text(x + CW - cw_ + 4, LEAD_Y + 24 + 88 - 10.5, chip, F(SANS_B, 8), RED)
+    cw_ = tw(chip, F(SANS_B, 7.5)) + 7
+    box(x + CW - cw_, LEAD_Y + 22 + 92 - 12, cw_, 11, (250, 248, 243))
+    text(x + CW - cw_ + 3.5, LEAD_Y + 22 + 92 - 9.5, chip, F(SANS_B, 7.5), RED)
 
-    hy = LEAD_Y + 118
-    hy = para(x, hy, head, F(SERIF_B, 18), CW, 20, INK, 3)
-    para(x, hy + 2, body, F(SANS, 9.5), CW, 11.4, MUTED, 2)
-    text(x, LEAD_Y + LEAD_H - 24, fit(src, F(SANS_B, 7.5), CW * 0.6), F(SANS_B, 7.5), RED)
+    hy = LEAD_Y + 120
+    hy = para(x, hy, head, F(SERIF_B, 17), CW, 19, INK, 3)
+    hy = para(x, hy + 1, body, F(SANS, 9.2), CW, 11, MUTED, 2)
+    text(x, hy + 3, "WHY IT MATTERS", F(SANS_B, 7), RED)
+    wy = para(x, hy + 12, why, F(SANS, 8.2), CW, 9.4, INK, 2)
+    text(x, wy + 4, fit(src, F(SANS_B, 7.2), CW * 0.62), F(SANS_B, 7.2), RED)
 
 # =========================================================== the rest, illustrated
-GRID_Y = 456
-rule(M, GRID_Y - 12, 1024 - M, INK, 2)
+GRID_Y = 486
+rule(M, GRID_Y - 8, 1024 - M, INK, 2)
 cards = [
     ("4", "CHINA", "Tunnel fire kills 26 in Fujian",
      "A lorry caught fire in the Jikeng tunnel; most of the dead were on a bus.",
-     "tunnel"),
+     "tunnel", "Xinhua · AP"),
     ("5", "PAKISTAN", "Reko Diq siege leaves eight dead",
      "Gunmen raided Barrick's copper-gold camp; the army said all were killed.",
-     "mine"),
+     "mine", "ISPR · Reuters"),
     ("6", "UKRAINE", "Missiles strike Kyiv and the Kaniv dam",
      "Twelve killed as Russia hit power sites and the Dnipro dam.",
-     "ukraine"),
+     "ukraine", "Ukrenergo · AFP"),
     ("7", "UK", "MI6 warns AI risk is 'catastrophic'",
      "The spy chief urged crisis hotlines with China on AI and cyber.",
-     "ai"),
+     "ai", "MI6 · BBC"),
     ("8", "SAUDI ARABIA", "Houthi missile at Riyadh intercepted",
      "Air defences downed a ballistic missile aimed at the capital.",
-     "houthi"),
+     "houthi", "SPA · Reuters"),
     ("9", "UNITED STATES", "Trump names Mike Waltz press secretary",
      "The UN ambassador moves to the podium in a White House reshuffle.",
-     "waltz"),
+     "waltz", "White House · AP"),
     ("10", "MARKETS", "Bitcoin slides to $42,000 in AI scare",
-     "Its lowest since 2024, on fears AI could break crypto's maths.",
-     "bitcoin"),
-    ("11", "LEBANON", "Hezbollah blocks roads over disarmament",
-     "Supporters protest the referral of an explosives case to the courts.",
-     "hezbollah"),
-    ("12", "INDIA", "SpiceJet grounds all flights for six days",
+     "Its lowest since 2024, on fears that AI could break the maths behind crypto.",
+     "bitcoin", "CoinDesk · Bloomberg"),
+    ("11", "INDIA", "SpiceJet grounds all flights for six days",
      "The cash-strapped carrier halts services until 11 December.",
-     "spicejet"),
+     "spicejet", "DGCA · PTI"),
 ]
-BW = (INNER - 2 * GAP) / 3
-CARD_H = 106
+BW = (INNER - 3 * 10) / 4
+CARD_H = 152
 ACCENT = [RED, NAVY, TEAL, (120, 84, 150), GOLD, (60, 110, 90)]
-TINTS = [(250, 244, 238), (240, 244, 250), (238, 247, 246),
-         (247, 242, 250), (252, 248, 234), (240, 247, 240)]
-for i, (num, kicker, head, why, art) in enumerate(cards):
-    col, row = i % 3, i // 3
-    x = M + col * (BW + GAP)
-    y = GRID_Y + row * (CARD_H + 3)
+for i, (num, kicker, head, body, art, src) in enumerate(cards):
+    col, row = i % 4, i // 4
+    x = M + col * (BW + 10)
+    y = GRID_Y + row * (CARD_H + 6)
     accent = ACCENT[i % len(ACCENT)]
-    tint = TINTS[i % len(TINTS)]
-    box(x, y, BW, CARD_H, tint)
     d.rectangle(SX(x, y, x + BW, y + 1.6), fill=accent)
-    text(x + 24, y + 4.5, fit(kicker, F(SANS_B, 8.5), BW - 30), F(SANS_B, 8.5), accent)
-    draw_art(art, x + 5, y + 21, BW - 10, 38)
-    box(x + 5, y + 3, 15, 15, accent)
-    text(x + 12.5, y + 5.2, num, F(SANS_B, 9), (255, 255, 255), anchor="ma")
-    hy = para(x + 5, y + 63, head, F(SERIF_B, 11.5), BW - 10, 12.5, INK, 2)
-    para(x + 5, hy + 1, why, F(SANS, 8.2), BW - 10, 9.4, MUTED, 2)
+    box(x, y + 5, 15, 15, accent)
+    text(x + 7.5, y + 7, num, F(SANS_B, 8.5), (255, 255, 255), anchor="ma")
+    text(x + 20, y + 6, fit(kicker, F(SANS_B, 8), BW - 22), F(SANS_B, 8), accent)
+    draw_art(art, x, y + 23, BW, 66)
+    hy = para(x, y + 92, head, F(SERIF_B, 11), BW, 12, INK, 2)
+    by = para(x, hy + 1, body, F(SANS, 7.8), BW, 9, MUTED, 2)
+    text(x, y + CARD_H - 11, fit(src, F(SANS_B, 6.8), BW * 0.8), F(SANS_B, 6.8), RED)
     if col:
-        d.rectangle(SX(x - 8, y, x - 7.4, y + CARD_H), fill=RULE)
+        d.rectangle(SX(x - 5, y, x - 4.4, y + CARD_H - 4), fill=RULE)
 
 # =========================================================== map + also
-MAP_Y = 774
+MAP_Y = 806
 rule(M, MAP_Y - 8, 1024 - M, INK, 2)
-MAP_W = 392
-MAP_H = 168
+MAP_W = 376
+MAP_H = 138
 box(M, MAP_Y, MAP_W, MAP_H, (238, 234, 224))
-
-
 
 try:
     here = os.path.dirname(os.path.abspath(__file__))
@@ -701,7 +694,7 @@ try:
 except OSError:
     land = {"features": []}
 
-PAD = 8
+PAD = 7
 LON0, LON1 = -170, 190
 LAT0, LAT1 = 76, -48
 
@@ -764,12 +757,12 @@ for feat in land.get("features", []):
             poly(pts, (203, 197, 185))
 
 pins = [
-    (13.45, -15.4, "Gambia", 1, 5, 1),
+    (13.45, -15.4, "Gambia", 1, 4, 2),
     (26.6, 56.3, "Hormuz", 1, 4, 7),
     (26.6, 119.6, "Fujian", 1, 5, -2),
-    (29.0, 62.0, "Reko Diq", 1, -12, -17),
-    (50.4, 30.5, "Kyiv", 1, 5, -8),
-    (31.1, -97.7, "Fort Hood", 1, 5, -8),
+    (29.0, 62.0, "Reko Diq", 1, -10, -18),
+    (50.4, 30.5, "Kyiv", 1, 4, -7),
+    (31.1, -97.7, "Fort Hood", 1, 4, -7),
     (51.5, -0.1, "London", 0, 0, 0),
     (24.7, 46.7, "Riyadh", 0, 0, 0),
     (25.3, 51.5, "Doha", 0, 0, 0),
@@ -783,62 +776,65 @@ for lat, lon, name, big, dx, dy in pins:
     px, py = project(lon, lat)
     if not (M <= px <= M + MAP_W and MAP_Y <= py <= MAP_Y + MAP_H):
         continue
-    r = 3.6 if big else 2.2
+    r = 3.4 if big else 2.1
     ell(px - r, py - r, px + r, py + r, RED if big else NAVY, (250, 248, 243), 0.8)
     if big:
-        lw = tw(name, F(SANS_B, 7.5))
-        lx, ly = px + dx, py + dy - 3.4
+        lw = tw(name, F(SANS_B, 7))
+        lx, ly = px + dx, py + dy - 3.2
         if lx + lw > M + MAP_W - 3:
-            lx = px - 5 - lw
+            lx = px - 4 - lw
         if lx < M + 2:
             lx = M + 2
-        box(lx - 1.5, ly - 1.5, tw(name, F(SANS_B, 7.5)) + 3, 9, (250, 248, 243))
-        text(lx, ly, name, F(SANS_B, 7.5), RED)
+        box(lx - 1.5, ly - 1.5, lw + 3, 8.5, (250, 248, 243))
+        text(lx, ly, name, F(SANS_B, 7), RED)
 
-text(M, MAP_Y + MAP_H + 4, "WHERE IT HAPPENED", F(SANS_B, 9.5), NAVY)
-text(M, MAP_Y + MAP_H + 15, "14 places across six continents; red marks the day's leads.",
-     F(SANS, 8), MUTED)
+text(M, MAP_Y + MAP_H + 3, "WHERE IT HAPPENED", F(SANS_B, 8.5), NAVY)
+text(M, MAP_Y + MAP_H + 13, "14 places across six continents; red marks the day's leads.",
+     F(SANS, 7.6), MUTED)
 
-# also column
-AX = M + MAP_W + 18
+# also column: two columns of eight
+AX = M + MAP_W + 16
 AW = 1024 - M - AX
-text(AX, MAP_Y + 2, "ALSO ON 5 DECEMBER", F(SANS_B, 10), RED)
+text(AX, MAP_Y - 1, "ALSO ON SATURDAY 5 DECEMBER  \u00b7  16 MORE", F(SANS_B, 8.5), RED)
 also = [
-    ("13", "Salvadoran troops guard Port-au-Prince sites"),
-    ("14", "England seal a 2027 Women's World Cup place"),
-    ("15", "Patron-saint Mass turns political in Guanare"),
-    ("16", "Mangione asks judge to cap sentence at 25 years"),
-    ("17", "Nvidia admits failed financial controls"),
-    ("18", "Manchester United fans block the team bus"),
-    ("19", "Hadjar takes maiden F1 pole in Abu Dhabi"),
-    ("20", "Chelsea beat Liverpool 3-0 at Stamford Bridge"),
-    ("21", "Serbia to halt arms exports to Israel"),
-    ("22", "Ceasefire lets Zaporizhzhia plant repair"),
-    ("23", "Two die crossing the Channel; toll now three"),
-    ("24", "Indiana reports its first measles death"),
-    ("25", "Greece's tax site knocked offline by cyberattack"),
-    ("26", "Chicago Med actor Marlyne Barrett dies at 48"),
-    ("27", "Trump pardons Billie Holiday, 67 years on"),
-    ("28", "Doha Forum: no exit plan from the US-Iran war"),
-    ("29", "Chile's seabird colony rebounds 300-fold"),
-    ("30", "Massachusetts mobile-home owners win a bid"),
-    ("31", "Tasmania's tree rings show 2,000-year warming"),
+    ("12", "LEBANON", "Hezbollah blocks roads over disarmament"),
+    ("13", "HAITI", "Salvadoran troops guard Port-au-Prince sites"),
+    ("14", "EUROPE", "England seal a 2027 Women's World Cup place"),
+    ("15", "VENEZUELA", "Patron-saint Mass turns political in Guanare"),
+    ("16", "US", "Mangione asks judge to cap sentence at 25 years"),
+    ("17", "US", "Nvidia admits failed financial controls"),
+    ("18", "UK", "Manchester United fans block the team bus"),
+    ("19", "SPORT", "Hadjar takes maiden F1 pole in Abu Dhabi"),
+    ("20", "SPORT", "Chelsea beat Liverpool 3-0 at Stamford Bridge"),
+    ("21", "SERBIA", "Belgrade to halt arms exports to Israel"),
+    ("22", "UKRAINE", "Ceasefire lets Zaporizhzhia plant repair"),
+    ("23", "FRANCE", "Two die crossing the Channel; toll now three"),
+    ("24", "US", "Indiana reports its first measles death"),
+    ("25", "GREECE", "Tax site knocked offline by cyberattack"),
+    ("26", "US", "Chicago Med actor Marlyne Barrett dies at 48"),
+    ("27", "US", "Trump pardons Billie Holiday, 67 years on"),
 ]
-ay = MAP_Y + 16
-for num, t in also:
-    text(AX, ay, num, F(SANS_B, 8), MUTED)
-    para(AX + 15, ay - 1, t, F(SANS, 8.4), AW - 15, 9.6, INK, 1)
-    ay += 8.3
+COLW = (AW - 14) / 2
+for i, (num, region, t) in enumerate(also):
+    col, row = i // 8, i % 8
+    ax = AX + col * (COLW + 14)
+    ay = MAP_Y + 12 + row * 13.6
+    text(ax, ay, num, F(SANS_B, 7.2), MUTED)
+    text(ax + 13, ay, region, F(SANS_B, 6.6), NAVY)
+    tx0 = ax + 13 + tw(region, F(SANS_B, 6.6)) + 4
+    text(tx0, ay - 0.4, fit(t, F(SANS, 7.6), COLW - (tx0 - ax)), F(SANS, 7.6), INK)
+    if col:
+        d.rectangle(SX(ax - 7, MAP_Y + 10, ax - 6.5, MAP_Y + 10 + 8 * 13.6 - 6), fill=RULE)
 
 # =========================================================== footer
-rule(M, 972, 1024 - M, INK, 2)
-text(M, 976, "CHECKED \u2014 NOT 5 DEC: the Fort Hood execution was 5 Dec; the 2009 shooting it "
-     "punished was not. Ukraine's Cherkasy bridge strike was 2 Dec, so it is left out.",
-     F(SANS, 8.5), MUTED)
-text(M, 988, "Compiled from agency reports. Every story shown happened, or was first reported, "
-     "on Saturday 5 December 2026 (UTC).", F(SANS, 8.5), MUTED)
-text(1024 - M, 976, "make.fun \u00b7 news-image-20261205", F(SANS_B, 8.5), MUTED, anchor="ra")
+rule(M, 968, 1024 - M, INK, 2)
+text(M, 972, fit("DATE CHECK \u2014 NOT 5 DEC, SO LEFT OUT: Cura\u00e7ao jet crash (4 Dec) \u00b7 "
+                 "Bilibid holiday pardon (4 Dec) \u00b7 Cherkasy bridge strike (2 Dec) \u00b7 "
+                 "Indiana RBTI 6.00% (4 Dec)", F(SANS, 7.4), INNER - 170),
+     F(SANS, 7.4), MUTED)
+text(1024 - M, 972, "make.fun \u00b7 news-image-20261205", F(SANS_B, 7.4), MUTED, anchor="ra")
+text(M, 985, "Compiled from agency reports. Every story shown happened, or was first reported, "
+     "on Saturday 5 December 2026 (UTC).", F(SANS, 7.4), MUTED)
 
 img.resize((1024, 1024), Image.LANCZOS).save(
     os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry.png"), optimize=True)
-print("wrote entry.png")

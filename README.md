@@ -14,11 +14,11 @@ randomness, so two runs write the same bytes.
 
 ## The page
 
-A newspaper front page for Saturday 5 December 2026: masthead with the date,
-a UTC timeline of the day, a six-figure stat strip, three illustrated leads,
-twelve more illustrated cards, a world map of where it happened, and a dated
-"also" column — 31 stories across six continents, 15 of them illustrated with
-vector art drawn entirely in `generate.py`.
+A newspaper front page for Saturday 5 December 2026: a dark masthead with the
+date, a UTC timeline of the day, a six-figure stat strip, three illustrated
+leads, eight more illustrated cards in a 4x2 grid, a world map of where it
+happened, and a two-column dated "also" list — 27 stories across six continents,
+11 of them illustrated with vector art drawn entirely in `generate.py`.
 
 1. **The Gambia** — 1.1m voters drop marbles into drums; Barrow seeks a third term.
 2. **Strait of Hormuz** — a US F-16 goes down; the pilot is pulled from the sea.
@@ -30,18 +30,19 @@ vector art drawn entirely in `generate.py`.
 8. **Saudi Arabia** — a Houthi missile aimed at Riyadh is intercepted.
 9. **United States** — Trump names Mike Waltz White House press secretary.
 10. **Markets** — Bitcoin slides to $42,000, its lowest since 2024.
-11. **Lebanon** — Hezbollah blocks roads over disarmament.
-12. **India** — SpiceJet suspends scheduled flights for six days.
+11. **India** — SpiceJet suspends scheduled flights for six days.
+12. **Lebanon** — Hezbollah blocks roads over disarmament.
 13. **Haiti** — Salvadoran troops secure Port-au-Prince facilities.
 14. **Europe** — England seal a 2027 Women's World Cup place.
 15. **Venezuela** — the Coromoto Mass turns political as a bishop calls for elections.
-16–31. Mangione's sentencing request, Nvidia's failed financial controls, Man
+16–27. Mangione's sentencing request, Nvidia's failed financial controls, Man
 United's blocked team bus, Hadjar's maiden F1 pole, Chelsea 3-0 Liverpool,
 Serbia halting arms exports to Israel, the Zaporizhzhia repair ceasefire, the
 Channel crossings, Indiana's measles death, Greece's cyberattack, Marlyne
-Barrett's death, Trump's pardon of Billie Holiday, the Doha Forum on the US–Iran
-war, Chile's seabird rebound, a Massachusetts mobile-home ruling, and Tasmania's
-2,000-year tree-ring record.
+Barrett's death, and Trump's pardon of Billie Holiday.
+
+A date-check strip at the foot lists what was checked and left out because it
+did not happen on 5 December.
 
 ## Run it
 
