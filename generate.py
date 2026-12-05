@@ -652,7 +652,7 @@ cards = [
      "Air defences downed a ballistic missile aimed at the capital.",
      "houthi", "SPA · Reuters"),
     ("9", "UNITED STATES", "Trump names Mike Waltz press secretary",
-     "The UN ambassador moves to the podium in a White House reshuffle.",
+     "The UN ambassador moves to the podium in a reshuffle.",
      "waltz", "White House · AP"),
     ("10", "MARKETS", "Bitcoin slides to $42,000 in AI scare",
      "Its lowest since 2024, on fears that AI could break the maths behind crypto.",
