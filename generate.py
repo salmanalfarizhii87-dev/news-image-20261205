@@ -128,7 +128,7 @@ text(M + 162, 20, "EVERY STORY HERE HAPPENED OR WAS FIRST REPORTED ON SATURDAY 5
 head_f = F(SERIF_B, 47)
 text(M - 1, 38, "Saturday 5 December 2026", head_f, INK)
 right_f = F(SANS_B, 11)
-text(1024 - M, 44, "27 STORIES  \u00b7  6 CONTINENTS", right_f, MUTED, anchor="ra")
+text(1024 - M, 44, "31 STORIES  \u00b7  6 CONTINENTS", right_f, MUTED, anchor="ra")
 text(1024 - M, 60, "ALL TIMES UTC", right_f, MUTED, anchor="ra")
 text(1024 - M, 76, "ORIGINAL VECTOR ART", right_f, MUTED, anchor="ra")
 
@@ -137,6 +137,28 @@ text(M, 108, "Gambia votes  \u00b7  F-16 downed in Hormuz  \u00b7  Fort Hood fir
      "Ukraine's power cut  \u00b7  Bitcoin at $42,000  \u00b7  Reko Diq hostages",
      F(SERIF, 14), INK)
 rule(M, 130, 1024 - M, RULE, 1)
+
+# =========================================================== the day in UTC
+TL_Y = 134
+rule(M, TL_Y, 1024 - M, RULE, 1)
+text(M, TL_Y + 8, "THE DAY IN UTC", F(SANS_B, 9), RED)
+timeline = [
+    ("00:50", "Fujian tunnel fire kills 26"),
+    ("05:00", "Gambia polls open"),
+    ("08:00", "Houthi missile downed at Riyadh"),
+    ("13:08", "Hasan strapped in at Fort Hood"),
+    ("17:00", "Gambia polls close, count begins"),
+    ("19:00", "Fort Hood: death declared"),
+]
+tx = M + 104
+step = ((1024 - M) - tx) / len(timeline)
+line(tx - step * 0.5, TL_Y + 14, 1024 - M, TL_Y + 14, RULE, 1)
+for i, (t, label) in enumerate(timeline):
+    cx = tx + i * step
+    ell(cx - 2.6, TL_Y + 11.4, cx + 2.6, TL_Y + 16.6, RED if i in (0, 3) else NAVY)
+    text(cx, TL_Y + 3, t, F(SANS_B, 8.5), INK, anchor="ma")
+    text(cx, TL_Y + 19, fit(label, F(SANS, 7.5), step - 2), F(SANS, 7.5), MUTED, anchor="ma")
+rule(M, TL_Y + 32, 1024 - M, RULE, 1)
 
 # =========================================================== stat strip
 stats = [
@@ -150,11 +172,11 @@ stats = [
 SW = INNER / 6
 for i, (big, small) in enumerate(stats):
     x = M + i * SW
-    text(x, 136, big, F(SERIF_B, 25), RED if i % 3 == 0 else NAVY)
-    text(x, 170, fit(small, F(SANS, 9.5), SW - 12), F(SANS, 9.5), MUTED)
+    text(x, 172, big, F(SERIF_B, 25), RED if i % 3 == 0 else NAVY)
+    text(x, 202, fit(small, F(SANS, 9.5), SW - 12), F(SANS, 9.5), MUTED)
     if i:
-        d.rectangle(SX(x - 8, 138, x - 7, 182), fill=RULE)
-rule(M, 192, 1024 - M, INK, 2)
+        d.rectangle(SX(x - 8, 172, x - 7, 210), fill=RULE)
+rule(M, 218, 1024 - M, INK, 2)
 
 # =========================================================== art helpers
 def art_gambia(x, y, w, h):
@@ -382,8 +404,8 @@ ART = {"gambia": art_gambia, "hormuz": art_hormuz, "fort": art_fort,
        "tunnel": art_tunnel, "ukraine": art_ukraine, "mine": art_mine}
 
 # =========================================================== leads
-LEAD_Y = 204
-LEAD_H = 238
+LEAD_Y = 228
+LEAD_H = 232
 GAP = 16
 CW = (INNER - 2 * GAP) / 3
 
@@ -420,7 +442,7 @@ for i, (num, kicker, art, head, body, src) in enumerate(leads):
     text(x, LEAD_Y + LEAD_H - 1, fit(src, F(SANS_B, 8), CW * 0.6), F(SANS_B, 8), RED)
 
 # =========================================================== second reads
-SEC_Y = 470
+SEC_Y = 490
 rule(M, SEC_Y - 10, 1024 - M, INK, 2)
 seconds = [
     ("4", "CHINA", "Tunnel fire kills 26 in Fujian",
@@ -430,8 +452,8 @@ seconds = [
      "Gunmen stormed Barrick's copper-gold camp in Balochistan; the army said "
      "all the attackers were killed.", "mine"),
     ("6", "UKRAINE", "Missiles cut power and hit the Dnipro dam",
-     "Twelve were killed as missiles and drones hit Kyiv and the Kaniv dam.",
-     "ukraine"),
+     "Twelve were killed as missiles and drones hit Kyiv and the Kaniv dam on "
+     "the Dnipro.", "ukraine"),
 ]
 SCW = (INNER - 2 * GAP) / 3
 for i, (num, kicker, head, body, art) in enumerate(seconds):
@@ -444,7 +466,7 @@ for i, (num, kicker, head, body, art) in enumerate(seconds):
     para(x, hy + 2, body, F(SANS, 10), SCW, 12, MUTED, 3)
 
 # =========================================================== briefs
-BR_Y = 636
+BR_Y = 660
 rule(M, BR_Y - 10, 1024 - M, INK, 2)
 briefs = [
     ("7", "UK", "MI6 chief warns AI brings \u2018catastrophic\u2019 risk"),
@@ -467,10 +489,10 @@ for i, (num, kicker, head) in enumerate(briefs):
         d.rectangle(SX(x - 7, y, x - 6.4, y + 42), fill=RULE)
 
 # =========================================================== map + also
-MAP_Y = 752
+MAP_Y = 764
 rule(M, MAP_Y - 8, 1024 - M, INK, 2)
 MAP_W = 424
-MAP_H = 186
+MAP_H = 176
 box(M, MAP_Y, MAP_W, MAP_H, (238, 234, 224))
 
 
@@ -590,20 +612,24 @@ also = [
     ("17", "Manchester United fans block the team bus"),
     ("18", "Hadjar takes maiden F1 pole in Abu Dhabi"),
     ("19", "Chelsea beat Liverpool 3-0 at Stamford Bridge"),
-    ("20", "Serbia's next government to halt arms to Israel"),
-    ("21", "Ceasefire lets Zaporizhzhia nuclear plant repair"),
+    ("20", "Serbia to halt arms exports to Israel"),
+    ("21", "Ceasefire lets Zaporizhzhia plant repair"),
     ("22", "Two die crossing the Channel; toll now three"),
     ("23", "Indiana reports its first measles death"),
     ("24", "Greece's tax site knocked offline by cyberattack"),
     ("25", "Chicago Med actor Marlyne Barrett dies at 48"),
     ("26", "Trump pardons Billie Holiday, 67 years on"),
     ("27", "Doha Forum: no exit plan from the US-Iran war"),
+    ("28", "Venezuela's patron-saint Mass turns political"),
+    ("29", "Chile's seabird colony rebounds 300-fold"),
+    ("30", "Massachusetts mobile-home owners win a bid"),
+    ("31", "Tasmania's tree rings show 2,000-year warming"),
 ]
 ay = MAP_Y + 12
 for num, t in also:
     text(AX, ay, num, F(SANS_B, 9), MUTED)
-    para(AX + 18, ay - 1, t, F(SANS, 9.5), AW - 18, 11, INK, 1)
-    ay += 13.6
+    para(AX + 18, ay - 1, t, F(SANS, 9), AW - 18, 10.5, INK, 1)
+    ay += 11.0
 
 # =========================================================== footer
 rule(M, 972, 1024 - M, INK, 2)

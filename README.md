@@ -15,9 +15,9 @@ randomness, so two runs write the same bytes.
 ## The page
 
 A newspaper front page for Saturday 5 December 2026: masthead with the date,
-a six-figure stat strip, three illustrated leads, three second reads, eight
-briefs, a world map of where it happened, and a dated "also" column — 27
-stories across six continents.
+a UTC timeline of the day, a six-figure stat strip, three illustrated leads,
+three second reads, eight briefs, a world map of where it happened, and a dated
+"also" column — 31 stories across six continents.
 
 1. **The Gambia** — 1.1m voters drop marbles into drums; Barrow seeks a third term.
 2. **Strait of Hormuz** — a US F-16 goes down; the pilot is pulled from the sea.
@@ -33,11 +33,13 @@ stories across six continents.
 12. **India** — SpiceJet suspends scheduled flights for six days.
 13. **Haiti** — Salvadoran troops secure Port-au-Prince facilities.
 14. **Europe** — England seal a 2027 Women's World Cup place.
-15–27. Mangione's sentencing request, Nvidia's failed financial controls,
-Man United's blocked team bus, Hadjar's maiden F1 pole, Chelsea 3-0 Liverpool,
+15–31. Mangione's sentencing request, Nvidia's failed financial controls, Man
+United's blocked team bus, Hadjar's maiden F1 pole, Chelsea 3-0 Liverpool,
 Serbia halting arms exports to Israel, the Zaporizhzhia repair ceasefire, the
 Channel crossings, Indiana's measles death, Greece's cyberattack, Marlyne
-Barrett's death, Trump's pardon of Billie Holiday, and the Doha Forum on the US–Iran war.
+Barrett's death, Trump's pardon of Billie Holiday, the Doha Forum on the US–Iran
+war, Venezuela's patron-saint Mass, Chile's seabird rebound, a Massachusetts
+mobile-home ruling, and Tasmania's 2,000-year tree-ring record.
 
 ## Run it
 
