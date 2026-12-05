@@ -636,7 +636,7 @@ GRID_Y = 456
 rule(M, GRID_Y - 12, 1024 - M, INK, 2)
 cards = [
     ("4", "CHINA", "Tunnel fire kills 26 in Fujian",
-     "A lorry's tyres caught fire in the Jikeng tunnel; most of the dead were on a bus.",
+     "A lorry caught fire in the Jikeng tunnel; most of the dead were on a bus.",
      "tunnel"),
     ("5", "PAKISTAN", "Reko Diq siege leaves eight dead",
      "Gunmen raided Barrick's copper-gold camp; the army said all were killed.",
@@ -648,10 +648,10 @@ cards = [
      "The spy chief urged crisis hotlines with China on AI and cyber.",
      "ai"),
     ("8", "SAUDI ARABIA", "Houthi missile at Riyadh intercepted",
-     "Air defences downed a ballistic missile; a drone followed.",
+     "Air defences downed a ballistic missile aimed at the capital.",
      "houthi"),
     ("9", "UNITED STATES", "Trump names Mike Waltz press secretary",
-     "The UN ambassador moves to the podium after a White House reshuffle.",
+     "The UN ambassador moves to the podium in a White House reshuffle.",
      "waltz"),
     ("10", "MARKETS", "Bitcoin slides to $42,000 in AI scare",
      "Its lowest since 2024, on fears AI could break crypto's maths.",
@@ -660,7 +660,7 @@ cards = [
      "Supporters protest the referral of an explosives case to the courts.",
      "hezbollah"),
     ("12", "INDIA", "SpiceJet grounds all flights for six days",
-     "The cash-strapped carrier halts scheduled services until 11 December.",
+     "The cash-strapped carrier halts services until 11 December.",
      "spicejet"),
 ]
 BW = (INNER - 2 * GAP) / 3
@@ -804,6 +804,9 @@ AX = M + MAP_W + 18
 AW = 1024 - M - AX
 text(AX, MAP_Y + 2, "ALSO ON 5 DECEMBER", F(SANS_B, 10), RED)
 also = [
+    ("13", "Salvadoran troops guard Port-au-Prince sites"),
+    ("14", "England seal a 2027 Women's World Cup place"),
+    ("15", "Patron-saint Mass turns political in Guanare"),
     ("16", "Mangione asks judge to cap sentence at 25 years"),
     ("17", "Nvidia admits failed financial controls"),
     ("18", "Manchester United fans block the team bus"),
@@ -823,9 +826,9 @@ also = [
 ]
 ay = MAP_Y + 16
 for num, t in also:
-    text(AX, ay, num, F(SANS_B, 9), MUTED)
-    para(AX + 18, ay - 1, t, F(SANS, 9), AW - 18, 10.5, INK, 1)
-    ay += 8.8
+    text(AX, ay, num, F(SANS_B, 8), MUTED)
+    para(AX + 15, ay - 1, t, F(SANS, 8.4), AW - 15, 9.6, INK, 1)
+    ay += 8.3
 
 # =========================================================== footer
 rule(M, 972, 1024 - M, INK, 2)
